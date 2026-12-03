@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes trajets et statistiques — GreenMobility</title>
+  <link rel="icon" type="image/png" href="assets/logodapp%20(1).png">
+  <link rel="apple-touch-icon" href="assets/logodapp%20(1).png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/footer-story.js"></script>
+  <script defer src="js/my-trips.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Accueil GreenMobility">
+        <img src="assets/logodapp%20(1).png" alt="Logo GreenMobility" width="44" height="44">
+        <span>
+          GreenMobility
+          <span class="brand-tagline">Polytechnique Sousse • Mobilité durable</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="rechercher.html" class="nav-link">Rechercher un trajet</a></li>
+          <li><a href="proposer.html" class="nav-link">Proposer un trajet</a></li>
+          <li><a href="reserver.html" class="nav-link">Réserver</a></li>
+          <li><a href="mes-trajets.html" class="nav-link active" aria-current="page">Mes trajets et statistiques</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Passer en mode sombre" title="Mode sombre">
+          🌙
+        </button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
+      <div>
+        <h1>Mes trajets et statistiques</h1>
+        <p>Retrouvez vos réservations et offres publiées, gérez vos annulations et consultez votre bilan financier et écologique simulé.</p>
+      </div>
+      <button type="button" id="reset-demo-btn" class="btn btn-secondary btn-sm">
+        ↺ Réinitialiser les données de démo
+      </button>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Indicateurs clés -->
+      <section aria-labelledby="stats-heading" style="margin-bottom:2.25rem;">
+        <div class="section-head">
+          <div>
+            <h2 id="stats-heading">Bilan indicatif personnel</h2>
+            <p>Statistiques recalculées automatiquement après chaque réservation, annulation ou retrait d'offre.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card kpi-card">
+            <div class="kpi-value" id="stat-total-trips">0</div>
+            <div class="kpi-label">Trajets actifs / effectués</div>
+            <div class="kpi-sub" id="stat-trips-breakdown">0 réservés • 0 proposés</div>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-value" id="stat-spent-tnd">0 TND</div>
+            <div class="kpi-label">Dépenses simulées</div>
+            <div class="kpi-sub">Total réservations non annulées</div>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-value" id="stat-co2-kg">0 kg</div>
+            <div class="kpi-label">CO₂ évité estimé</div>
+            <div class="kpi-sub">Basé sur 0,14 kg CO₂/km évité</div>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-value" id="stat-savings-tnd">0 TND</div>
+            <div class="kpi-label">Économie estimée vs solo</div>
+            <div class="kpi-sub">Comparé à 0,22 TND/km en solo</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Graphiques SVG & CSS + Hypothèses explicites -->
+      <section class="grid-2" style="margin-bottom:2.5rem;" aria-labelledby="charts-heading">
+        <div class="card">
+          <h2 id="charts-heading" style="margin-top:0; font-size:1.18rem; color:var(--brand-deep);">
+            Comparatif CO₂ (SVG) — Trajet individuel vs Covoiturage
+          </h2>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Visualisation indicative des émissions liées à vos déplacements réservés et proposés.
+          </p>
+          <div id="svg-co2-chart"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.18rem; color:var(--brand-deep);">
+            Répartition de l'activité &amp; hypothèses de calcul
+          </h2>
+          <div id="css-activity-bars" class="chart-bar-list" style="margin-bottom:1.15rem;"></div>
+          <div class="alert alert-info" style="margin-bottom:0; font-size:0.85rem;">
+            <strong>Hypothèses explicites du modèle :</strong>
+            <ul style="margin:0.4rem 0 0; padding-left:1.15rem;">
+              <li>Émission moyenne d'une voiture thermique étudiante en solo : <strong>140 g CO₂/km</strong> (0,14 kg/km).</li>
+              <li>Chaque place partagée (réservée ou occupée sur une offre) évite l'équivalent d'un véhicule individuel sur la distance interurbaine estimée.</li>
+              <li>Coût moyen d'un trajet en voiture individuelle estimé à <strong>0,22 TND/km</strong> (carburant et entretien).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtre des listes -->
+      <div class="results-toolbar" style="margin-bottom:1.25rem;">
+        <h2 style="margin:0; color:var(--brand-deep);">Mes réservations et offres</h2>
+        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+          <label for="status-filter">Filtrer par statut :</label>
+          <select id="status-filter" style="width:auto; min-width:190px;">
+            <option value="all">Tous les statuts</option>
+            <option value="upcoming">À venir / Actifs</option>
+            <option value="completed">Terminés</option>
+            <option value="cancelled">Annulés</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Liste 1 : Mes réservations -->
+      <section style="margin-bottom:2.25rem;" aria-labelledby="res-list-heading">
+        <div class="section-head" style="margin-bottom:1rem;">
+          <div>
+            <h3 id="res-list-heading" style="margin:0; color:var(--brand-deep);">Mes réservations (passager)</h3>
+          </div>
+          <a href="rechercher.html" class="btn btn-primary btn-sm">+ Nouvelle réservation</a>
+        </div>
+        <div id="my-reservations-container"></div>
+      </section>
+
+      <!-- Liste 2 : Mes trajets proposés -->
+      <section style="margin-bottom:2.5rem;" aria-labelledby="offers-list-heading">
+        <div class="section-head" style="margin-bottom:1rem;">
+          <div>
+            <h3 id="offers-list-heading" style="margin:0; color:var(--brand-deep);">Mes trajets proposés (conducteur)</h3>
+          </div>
+          <a href="proposer.html" class="btn btn-secondary btn-sm">+ Proposer un trajet</a>
+        </div>
+        <div id="my-offers-container"></div>
+      </section>
+
+      <!-- Informations pratiques et conseils de sécurité -->
+      <section class="card" style="background:linear-gradient(135deg, var(--bg-accent-soft) 0%, var(--bg-surface) 100%);" aria-labelledby="safety-heading">
+        <h2 id="safety-heading" style="margin-top:0; color:var(--brand-deep);">
+          Informations pratiques &amp; conseils de sécurité pour le covoiturage étudiant
+        </h2>
+        <div class="grid-3">
+          <article>
+            <h3 style="font-size:1rem; color:var(--brand-secondary); margin-bottom:0.35rem;">1. Lieux de rencontre campus</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Privilégiez les points fréquentés et éclairés comme l'entrée principale de Polytechnique Sousse, les arrêts de bus ou les parkings étudiants.
+            </p>
+          </article>
+          <article>
+            <h3 style="font-size:1rem; color:var(--brand-secondary); margin-bottom:0.35rem;">2. Vérification de l'identité</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Avant le départ, confirmez le nom du conducteur, la référence du trajet (<code>GM-TRJ</code> / <code>GM-RES</code>) et le modèle du véhicule.
+            </p>
+          </article>
+          <article>
+            <h3 style="font-size:1rem; color:var(--brand-secondary); margin-bottom:0.35rem;">3. Ponctualité et communication</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Présentez-vous 5 à 10 minutes en avance et prévenez immédiatement en cas d'imprévu ou d'annulation via la plateforme.
+            </p>
+          </article>
+          <article>
+            <h3 style="font-size:1rem; color:var(--brand-secondary); margin-bottom:0.35rem;">4. Partage de l'itinéraire</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Par mesure de prudence, informez un proche ou un camarade de votre horaire de départ et de votre heure d'arrivée estimée.
+            </p>
+          </article>
+          <article>
+            <h3 style="font-size:1rem; color:var(--brand-secondary); margin-bottom:0.35rem;">5. Bagages &amp; confort à bord</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Respectez les conditions précisées par le conducteur (taille des sacs, non-fumeur, participation aux frais convenue à l'avance).
+            </p>
+          </article>
+          <article>
+            <h3 style="font-size:1rem; color:var(--brand-secondary); margin-bottom:0.35rem;">6. Sécurité routière</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+              Port de la ceinture obligatoire à l'avant comme à l'arrière et respect strict des limitations de vitesse sur l'autoroute A1.
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="story-footer-mount"></div>
+</body>
+</html>

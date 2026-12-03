@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" fill="none" role="img" aria-label="Illustration de covoiturage étudiant durable GreenMobility">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="680" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#ccfbf1"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="250" x2="680" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="200" y1="250" x2="480" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="460" rx="28" fill="url(#sky)"/>
+  <circle cx="545" cy="92" r="46" fill="#fef3c7"/>
+  <circle cx="545" cy="92" r="32" fill="#fde68a"/>
+
+  <!-- Soft clouds -->
+  <g fill="#ffffff" fill-opacity="0.85">
+    <rect x="85" y="72" width="110" height="28" rx="14"/>
+    <circle cx="118" cy="72" r="18"/>
+    <circle cx="152" cy="74" r="14"/>
+    <rect x="330" y="54" width="96" height="24" rx="12"/>
+    <circle cx="364" cy="54" r="15"/>
+  </g>
+
+  <!-- Campus / City Skyline (Polytechnique Sousse style) -->
+  <g fill="#99f6e4" opacity="0.8">
+    <rect x="64" y="185" width="52" height="120" rx="6"/>
+    <rect x="126" y="160" width="68" height="145" rx="6"/>
+    <rect x="492" y="175" width="64" height="130" rx="6"/>
+    <rect x="566" y="200" width="48" height="105" rx="6"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.65">
+    <rect x="140" y="176" width="14" height="16" rx="2"/>
+    <rect x="164" y="176" width="14" height="16" rx="2"/>
+    <rect x="140" y="204" width="14" height="16" rx="2"/>
+    <rect x="164" y="204" width="14" height="16" rx="2"/>
+    <rect x="506" y="192" width="14" height="16" rx="2"/>
+    <rect x="530" y="192" width="14" height="16" rx="2"/>
+  </g>
+
+  <!-- Rolling hills -->
+  <path d="M0 305 Q170 245 360 295 T680 285 L680 370 L0 370 Z" fill="url(#hill1)"/>
+
+  <!-- Trees -->
+  <g>
+    <rect x="92" y="290" width="8" height="36" rx="4" fill="#065f46"/>
+    <circle cx="96" cy="276" r="24" fill="#10b981"/>
+    <rect x="582" y="286" width="8" height="40" rx="4" fill="#065f46"/>
+    <circle cx="586" cy="272" r="26" fill="#059669"/>
+  </g>
+
+  <!-- Road -->
+  <rect x="0" y="346" width="680" height="82" fill="#1e293b"/>
+  <rect x="0" y="346" width="680" height="6" fill="#334155"/>
+  <g fill="#e2e8f0" opacity="0.8">
+    <rect x="34" y="384" width="58" height="6" rx="3"/>
+    <rect x="142" y="384" width="58" height="6" rx="3"/>
+    <rect x="250" y="384" width="58" height="6" rx="3"/>
+    <rect x="358" y="384" width="58" height="6" rx="3"/>
+    <rect x="466" y="384" width="58" height="6" rx="3"/>
+    <rect x="574" y="384" width="58" height="6" rx="3"/>
+  </g>
+
+  <!-- Route / Map Pins -->
+  <g>
+    <path d="M168 232 C240 165, 435 165, 512 228" stroke="#0f766e" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <circle cx="168" cy="232" r="12" fill="#059669" stroke="#ffffff" stroke-width="4"/>
+    <circle cx="512" cy="228" r="12" fill="#0d9488" stroke="#ffffff" stroke-width="4"/>
+  </g>
+
+  <!-- Carpool Vehicle -->
+  <g transform="translate(185, 232)">
+    <!-- Shadow -->
+    <ellipse cx="155" cy="124" rx="135" ry="12" fill="#0f172a" fill-opacity="0.32"/>
+    <!-- Cabin -->
+    <path d="M58 58 L98 14 C105 6 116 2 128 2 H206 C220 2 232 9 240 20 L272 58 Z" fill="#0f766e"/>
+    <!-- Windows -->
+    <path d="M76 54 L106 18 C110 13 116 11 123 11 H158 V54 Z" fill="#d1fae5"/>
+    <path d="M168 11 H203 C213 11 222 16 228 24 L252 54 H168 Z" fill="#d1fae5"/>
+    <!-- Student passengers silhouettes -->
+    <circle cx="122" cy="36" r="10" fill="#065f46"/>
+    <path d="M107 54 C107 46 137 46 137 54 Z" fill="#047857"/>
+    <circle cx="195" cy="36" r="10" fill="#065f46"/>
+    <path d="M180 54 C180 46 210 46 210 54 Z" fill="#047857"/>
+    <circle cx="224" cy="39" r="9" fill="#0f766e"/>
+    <path d="M211 54 C211 47 237 47 237 54 Z" fill="#0d9488"/>
+    <!-- Main body -->
+    <rect x="14" y="54" width="286" height="54" rx="22" fill="url(#carBody)"/>
+    <!-- Eco stripe -->
+    <rect x="28" y="82" width="256" height="6" rx="3" fill="#6ee7b7" fill-opacity="0.7"/>
+    <!-- Headlight & taillight -->
+    <rect x="282" y="66" width="16" height="14" rx="6" fill="#fef08a"/>
+    <rect x="16" y="68" width="12" height="14" rx="5" fill="#fca5a5"/>
+    <!-- Leaf emblem on door -->
+    <path d="M156 66 C166 66 172 73 172 80 C164 80 156 76 156 66 Z" fill="#a7f3d0"/>
+    <!-- Wheels -->
+    <circle cx="76" cy="108" r="24" fill="#0f172a"/>
+    <circle cx="76" cy="108" r="11" fill="#cbd5e1"/>
+    <circle cx="236" cy="108" r="24" fill="#0f172a"/>
+    <circle cx="236" cy="108" r="11" fill="#cbd5e1"/>
+  </g>
+
+  <!-- Floating eco badge -->
+  <g transform="translate(230, 82)">
+    <rect width="220" height="56" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <circle cx="32" cy="28" r="16" fill="#d1fae5"/>
+    <path d="M25 32 C25 22 36 18 40 18 C40 26 36 35 25 32 Z" fill="#059669"/>
+    <text x="58" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#064e3b">Campus Polytechnique</text>
+    <text x="58" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0f766e">-65% CO2 par trajet partagé</text>
+  </g>
+</svg>

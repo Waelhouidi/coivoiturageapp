@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenMobility — Covoiturage étudiant durable | Polytechnique Sousse</title>
+  <meta name="description" content="Plateforme de covoiturage étudiant durable pour rechercher des trajets, proposer des places et estimer les économies de CO2 à Polytechnique Sousse.">
+  <link rel="icon" type="image/png" href="assets/logodapp%20(1).png">
+  <link rel="apple-touch-icon" href="assets/logodapp%20(1).png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/footer-story.js"></script>
+  <script defer src="js/home.js"></script>
+  <script defer src="js/route-explorer.js"></script>
+  <script defer src="js/home-animations.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Accueil GreenMobility">
+        <img src="assets/logodapp%20(1).png" alt="Logo GreenMobility" width="44" height="44">
+        <span>
+          GreenMobility
+          <span class="brand-tagline">Polytechnique Sousse • Mobilité durable</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" class="nav-link active" aria-current="page">Accueil</a></li>
+          <li><a href="rechercher.html" class="nav-link">Rechercher un trajet</a></li>
+          <li><a href="proposer.html" class="nav-link">Proposer un trajet</a></li>
+          <li><a href="reserver.html" class="nav-link">Réserver</a></li>
+          <li><a href="mes-trajets.html" class="nav-link">Mes trajets et statistiques</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Passer en mode sombre" title="Mode sombre">
+          🌙
+        </button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bannière principale avec vidéo en arrière-plan -->
+    <section id="hero-section" class="hero hero-video-bg" aria-label="Bannière d'accueil">
+      <video
+        class="hero-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/hero-carpool.svg"
+        aria-hidden="true"
+      >
+        <source src="assets/0_Holiday_Vacation_3840x2160.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-centered">
+        <span class="hero-badge">🌿 Campus Polytechnique Sousse • 2026–2027</span>
+        <h1>
+          Covoiturage étudiant à Sousse,<br>
+          <span class="hero-highlight">la route se partage.</span>
+        </h1>
+        <p class="hero-lead">
+          Des conducteurs de la communauté universitaire partagent leur trajet. Réservez une place, économisez en TND et réduisez votre empreinte CO₂.
+        </p>
+
+        <form id="hero-search-form" class="hero-search-bar" aria-label="Recherche rapide de trajet">
+          <div class="hero-search-field">
+            <label for="hero-dep">Départ</label>
+            <select id="hero-dep" name="dep">
+              <option value="">Toutes les villes</option>
+            </select>
+          </div>
+
+          <button type="button" id="hero-swap-btn" class="hero-swap-btn" aria-label="Inverser départ et destination" title="Inverser">
+            ⇄
+          </button>
+
+          <div class="hero-search-field">
+            <label for="hero-dest">Destination</label>
+            <select id="hero-dest" name="dest">
+              <option value="">Toutes les destinations</option>
+            </select>
+          </div>
+
+          <div class="hero-search-field">
+            <label for="hero-date">Date</label>
+            <input type="date" id="hero-date" name="date">
+          </div>
+
+          <button type="submit" class="btn btn-primary hero-search-btn">
+            Rechercher un trajet →
+          </button>
+        </form>
+
+        <div class="hero-popular-routes" aria-label="Trajets souvent demandés">
+          <span class="hero-popular-label">Souvent demandés :</span>
+          <a href="rechercher.html?dep=Sousse%20(Campus%20Polytechnique)&dest=Tunis%20(Centre-Ville)" class="hero-route-chip">Sousse → Tunis</a>
+          <a href="rechercher.html?dep=Monastir&dest=Sousse%20(Campus%20Polytechnique)" class="hero-route-chip">Monastir → Sousse</a>
+          <a href="rechercher.html?dep=Sousse%20(Campus%20Polytechnique)&dest=Mahdia" class="hero-route-chip">Sousse → Mahdia</a>
+          <a href="rechercher.html?dep=Kairouan&dest=Sousse%20(Campus%20Polytechnique)" class="hero-route-chip">Kairouan → Sousse</a>
+        </div>
+
+        <p class="hero-driver-cta">
+          Vous conduisez ? <a href="proposer.html" class="hero-driver-link">Proposer un trajet →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Chiffres clés simulés -->
+    <section id="kpi-section" class="section" aria-labelledby="kpi-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="kpi-heading">Impact simulé sur le campus</h2>
+            <p>Indicateurs calculés dynamiquement à partir du catalogue local de trajets et réservations.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <img src="assets/location-de-voiture.png" alt="" width="28" height="28">
+            </div>
+            <div class="kpi-value" id="kpi-rides-count">—</div>
+            <div class="kpi-label">Trajets proposés</div>
+            <div class="kpi-sub">Offres actives dans le catalogue</div>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <img src="assets/assis-sur-une-chaise.png" alt="" width="28" height="28">
+            </div>
+            <div class="kpi-value" id="kpi-seats-count">—</div>
+            <div class="kpi-label">Places disponibles</div>
+            <div class="kpi-sub">À réserver entre étudiants</div>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <img src="assets/planete-terre.png" alt="" width="28" height="28">
+            </div>
+            <div class="kpi-value" id="kpi-co2-count">—</div>
+            <div class="kpi-label">Émissions de CO₂ évitées</div>
+            <div class="kpi-sub">Estimation indicative cumulée</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrousel des trajets mis en avant -->
+    <section id="featured-section" class="section section-muted" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-heading">Trajets populaires mis en avant</h2>
+            <p>Découvrez les itinéraires les plus demandés au départ et à destination de Polytechnique Sousse.</p>
+          </div>
+          <a href="rechercher.html" class="btn btn-secondary btn-sm">Voir tout le catalogue</a>
+        </div>
+
+        <div class="carousel-wrapper" id="featured-carousel" aria-roledescription="carrousel" aria-label="Trajets populaires">
+          <div class="carousel-track" id="carousel-track"></div>
+          <div class="carousel-controls">
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <button type="button" class="btn btn-secondary btn-sm" id="carousel-prev" aria-label="Trajet précédent">← Précédent</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="carousel-next" aria-label="Trajet suivant">Suivant →</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="carousel-toggle" aria-pressed="true">Pause auto</button>
+            </div>
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Sélection du trajet"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avantages du covoiturage étudiant -->
+    <section id="benefits-section" class="section benefits-section" aria-labelledby="benefits-heading">
+      <div class="benefits-parallax-bg" aria-hidden="true"></div>
+      <div class="container" style="position:relative; z-index:1;">
+        <div class="section-head">
+          <div>
+            <h2 id="benefits-heading">Pourquoi choisir le covoiturage étudiant ?</h2>
+            <p>Une mobilité pensée pour le rythme universitaire et le budget étudiant.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card card-interactive">
+            <div class="feature-icon" aria-hidden="true">
+              <img src="assets/euro.png" alt="" width="28" height="28">
+            </div>
+            <h3>Budget maîtrisé en TND</h3>
+            <p>Partagez les frais de carburant et de péage sur les axes Sousse–Tunis, Monastir, Mahdia ou Kairouan à prix étudiant.</p>
+          </article>
+          <article class="card card-interactive">
+            <div class="feature-icon" aria-hidden="true">
+              <img src="assets/planete-terre.png" alt="" width="28" height="28">
+            </div>
+            <h3>Moins de CO₂ et d’embouteillages</h3>
+            <p>Chaque place occupée dans une voiture partagée évite un véhicule individuel sur la route et réduit la saturation des parkings du campus.</p>
+          </article>
+          <article class="card card-interactive">
+            <div class="feature-icon" aria-hidden="true">🤝</div>
+            <h3>Entraide et flexibilité</h3>
+            <p>Voyagez entre étudiants de Polytechnique Sousse avec des horaires calés sur les séances de cours, examens et retours de week-end.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trajets récents -->
+    <section id="recent-section" class="section section-muted" aria-labelledby="recent-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="recent-heading">Trajets récents à l’affiche</h2>
+            <p>Affichés dynamiquement depuis le jeu de données JavaScript local.</p>
+          </div>
+          <a href="rechercher.html" class="btn btn-primary btn-sm">Explorer les trajets</a>
+        </div>
+        <div class="grid-3" id="recent-rides-grid"></div>
+      </div>
+    </section>
+
+    <!-- Explorateur interactif des trajets & Carte de Tunisie -->
+    <section id="route-explorer-section" class="section route-explorer-section" aria-labelledby="route-explorer-heading">
+      <div class="container">
+        <div class="route-explorer-header">
+          <h2 id="route-explorer-heading" class="route-explorer-title">Où voulez-vous aller ?</h2>
+          <p class="route-explorer-subtitle">
+            Sélectionnez un itinéraire étudiant pour consulter la distance, la durée estimée, le tarif indicatif et visualiser le parcours sur la carte de Tunisie.
+          </p>
+        </div>
+
+        <div class="route-explorer-card" id="route-explorer-card">
+          <div class="route-explorer-grid">
+            <!-- Colonne gauche (70%) : Tableau interactif -->
+            <div class="route-table-column">
+              <div class="route-table-toolbar">
+                <span class="route-table-kicker">Axes universitaires disponibles</span>
+                <button
+                  type="button"
+                  id="toggle-all-cities-btn"
+                  class="cities-expand-btn"
+                  aria-expanded="false"
+                  aria-controls="all-cities-drawer"
+                >
+                  Toutes les villes <span class="cities-expand-chevron" aria-hidden="true">▾</span>
+                </button>
+              </div>
+
+              <div id="all-cities-drawer" class="cities-drawer" hidden>
+                <div class="cities-drawer-label">Filtrer par ville du réseau GreenMobility :</div>
+                <div id="cities-filter-chips" class="cities-filter-chips"></div>
+              </div>
+
+              <div class="route-table-wrap">
+                <table class="route-table" aria-label="Tableau interactif des trajets en Tunisie">
+                  <thead>
+                    <tr>
+                      <th scope="col">Itinéraire</th>
+                      <th scope="col">Distance</th>
+                      <th scope="col">Durée est.</th>
+                      <th scope="col">Tarif / place</th>
+                      <th scope="col" class="route-th-action">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="route-explorer-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Colonne droite (30%) : Carte SVG de Tunisie & détails sélectionnés -->
+            <aside class="tunisia-map-panel" aria-label="Carte interactive de la Tunisie">
+              <div class="map-route-summary" aria-live="polite">
+                <div class="map-route-endpoints">
+                  <div>
+                    <span class="map-endpoint-label">Départ</span>
+                    <strong id="map-dep-name">—</strong>
+                  </div>
+                  <span class="map-endpoint-arrow" aria-hidden="true">→</span>
+                  <div>
+                    <span class="map-endpoint-label">Arrivée</span>
+                    <strong id="map-dest-name">—</strong>
+                  </div>
+                </div>
+                <div class="map-route-stats">
+                  <span id="map-route-distance">— km</span>
+                  <span>•</span>
+                  <span id="map-route-duration">—</span>
+                  <span>•</span>
+                  <strong id="map-route-price">— TND</strong>
+                </div>
+              </div>
+
+              <div class="tunisia-svg-wrap">
+                <svg
+                  id="tunisia-map-svg"
+                  class="tunisia-map-svg"
+                  viewBox="75 -6 212 372"
+                  role="img"
+                  aria-label="Carte vectorielle de la Tunisie affichant l'itinéraire sélectionné"
+                >
+                  <defs>
+                    <radialGradient id="map-node-glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#24D26D" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#24D26D" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Grille cartographique subtile -->
+                  <g stroke="rgba(255,255,255,0.04)" stroke-width="0.7">
+                    <line x1="75" y1="68" x2="287" y2="68"/>
+                    <line x1="75" y1="142" x2="287" y2="142"/>
+                    <line x1="75" y1="216" x2="287" y2="216"/>
+                    <line x1="75" y1="290" x2="287" y2="290"/>
+                    <line x1="128" y1="-6" x2="128" y2="366"/>
+                    <line x1="181" y1="-6" x2="181" y2="366"/>
+                    <line x1="234" y1="-6" x2="234" y2="366"/>
+                  </g>
+
+                  <!-- Carte officielle de la Tunisie issue de assets/freesvgmaps-tunisia-tOKzMzMBPEQt_Ad4-#000000.svg (© FreeSVGMaps.com) -->
+                  <g transform="matrix(3.6,0,0,3.6,1659.6,-1206)">
+                    <path
+                      id="tunisia-map-path"
+                      class="tunisia-outline"
+                      d="M-417.8,335.4l0.1-0.1l0.1,0l0.1,0l0-0.2l0-0.1V335l0,0l0,0l-0.1,0.1l-0.2,0.1l-0.1,0.1l-0.1,0.1l0.2,0.1L-417.8,335.4z M-396.4,341L-396.4,341L-396.4,341l0.2,0h0.1l-0.1-0.2l-0.1-0.1l0-0.1l-0.1,0l0,0l-0.1,0l0,0.1L-396.4,341L-396.4,341z M-392.7,374.8l-0.1,0.2l0,0.2l0.1,0.1l0.2-0.1l0.3-0.3l1.3-0.7l0.1-0.1l-0.1-0.1l-0.1-0.1l-0.1-0.1l0-0.2l0.1-0.1l0-0.1l0.2,0 l-0.1-0.1l-0.2-0.1l-0.3-0.1l-0.1,0l-0.3,0.4l0,0.2l0,0.2l-0.1,0.1l-0.2,0.1l-0.1,0l-0.1,0l-0.1,0l-0.1,0l0,0l-0.1,0.3L-392.7,374.8 z M-387.8,404.8l-0.3-0.5l-0.8-0.8l-0.2-0.5l0-0.7l0.2-1.4l-0.1-1.4l0.2-0.9l0-0.8l0-0.2l0.3-1.3l0-0.6l-0.1,0l-0.6-0.3l-1-0.7 l0.2,0.2l0.2,0.2l0.1,0.1l0.2,0.1l0.2,0.2l0.1,0.2l-0.2,0.1h-0.5l-1-0.4l-0.5-0.1l-0.5,0.1h-0.2l-0.1-0.1l-0.1-0.3l-0.2-0.2 l-0.2-0.2l-0.1-0.2l0.1-0.4l0.5,0.1l1.1,0.4l0.1,0l0,0l0.1-0.1l-0.3-0.1l-0.6-0.3l-0.3-0.1l-0.3-0.1l-0.2-0.3l-0.2-0.2l-0.3,0l0-2 l0-0.3l0-0.1l-0.4-0.6l-0.2-0.2l-0.2-0.1l-0.5-0.2l-0.2-0.1h-0.1l-0.1,0.2l-0.1,0.1l-0.1,0l-0.1-0.1l-0.3,0.3l0,0.1l0.2,0.2l0.1,0.2 l-0.1,0.3l-0.2,0.2l-0.2,0.1l-0.4,0.1l-0.9,0.5l-0.5,0.1l-0.2-0.1l-0.2-0.2l-0.3-0.5l-0.1-0.2l0.1-0.2l0.1-0.2l0.2-0.1l0.1-0.1 l0.1-1.4l-0.1-0.2l-0.2-0.2l-1.9,0.9l-0.5,0l-0.5-0.1l-0.9-0.4l-0.4-0.3l-1.6-1.6l-0.2-0.1l-0.1-0.1l-1-1.5l-0.3-0.5l-0.1-0.5l0-0.3 l-0.2-0.5l0-0.3l0-0.6l0-0.3l-0.1-0.2l0.1,0l0.1-0.1l0.1,0l0.1-0.3l0.6-1.1l0.3-0.4l0.2-0.2l0.5-0.2l0.2-0.2l0.5-0.2l0.1,0l0.1-0.1 l0.2-0.3l0-0.1l0.1-0.1l0.1,0l0.1,0l0.1,0.1l0.1,0l0.2-0.1l1-1l0.4-0.2l1-0.3l0.1-0.1l0.1-0.1l0.1-0.1l0-0.1l0-0.2l0-0.1l0.2-0.1 l0.1-0.1l0.1-0.2l0-0.1l0-0.1l0.1-0.1l0.8-0.3l0.2-0.1l0.2-0.2l0.1-0.3l0.1-0.6l0.1-0.2l0.2-0.2l0.4-0.3l0.2-0.2l0.1-0.1h0.1l0.1,0 l0-0.2l0-0.2l0-0.1l0.1-0.1l0.1-0.1l0.3-0.5l0.1-0.3l0-0.2l-0.1-0.1l0.1-0.3l0.3-0.5l0.4-0.4l0.3-0.4l0.1-0.5l0-0.6l0.1-0.3l0.2-0.2 l0.5-0.4l0.3-0.5l0.2-0.2l0.3,0v-0.1l-0.2,0l-0.2-0.1l-0.2-0.2l-0.6-0.6l-0.2-0.4l-0.1-0.5l0-0.3l0.1-0.5l0.1-0.5l0.2-0.5l0.1-0.2 l-0.2-0.1l-0.2-0.2l-0.1-0.3l0-0.3l0.1-0.3l0.1-0.3l0-0.3l-0.2-0.2l-0.5-0.2l-1-0.2l-0.5-0.2l-0.1-0.2l-0.2-0.4l-0.1-0.3l0.2-0.1 l0,0l-0.1-0.1l-0.1-0.1l-0.1,0l-0.8,0.1l-0.2,0l-0.2-0.1l-0.8-0.8l-0.2-0.2l-0.3-0.9l-0.1-0.1l-0.2-0.1l-0.2-0.2l-0.3-0.4l0-0.1 l-0.1-0.3l0-0.1l-0.1-0.1l-0.2-0.2l-0.1-0.3l-0.1-0.3l-0.1-1.3l0.1-0.6l0.1-0.6l0.2-0.6l0.2-0.5l0.3-0.4l0.3-0.3l1.7-0.9l1-0.3 l0.3-0.3l0.6-1.5l0.9-1.4l0.3-0.7l0.1-0.2l0.7-0.7l0.7-0.5l0.1-0.2l0,0l0.1-0.2l0-0.2l-0.1-0.1l-0.1,0l-0.1-0.1l-0.1-0.1l-0.1-0.1 l0-0.1l0-0.3l0-0.1l-0.1-0.1l-0.2-0.3l0-0.1l0-0.1l-0.1-0.2l0-0.2l0-0.2l0.1-0.2l0-0.1l-0.1-0.3l-0.2-0.1l-0.2,0l-0.4,0.3l-0.6,0.1 l-0.2,0.1l-0.1,0.1l0,0.1l0,0.1l0,0.2l-0.1,0.1l-0.7,0.5l0,0.1l0,0.1l-0.1,0.1l-0.1,0l-0.1,0l-0.7,0.7l-0.4,0.2l-0.5,0.1l-0.5,0 l-0.2,0.1l-0.2,0.2l-0.2,0.5l-0.1,0.3l0,0.2l-0.2,0.3l-0.4,0.3l-0.5,0.2l-0.4,0.1l-0.5-0.1l-0.4-0.3l-0.3-0.4l-0.2-0.5l-0.2,0.3 l-0.1,0.1l-0.1-0.1l-0.4,0l-0.2-0.1l0.1-0.2l0.2-0.3l0.1-0.1l0.4-0.1l0.2,0l0.1,0.1l-0.1,0.2l0.1,0.1l0.2,0l0.1-0.1l0.1-0.3l0.3-0.3 l0.1-0.2l-0.4-0.5l-0.1-0.1l-0.4-0.2l-0.5-0.5l-0.4-0.7l-0.1-0.7l0.5-0.5l0.1,0.2l0.1-0.2l0-0.1l-0.2-0.3l-0.2,0.1l-0.3,0l-0.3-0.1 l-0.1-0.2l0.2-0.2l0.4-0.1l0.3,0l0.1,0.2l0.2-0.1l0.2-0.1l0.4-0.1l-0.2-0.2l-0.8-0.3l-0.4-0.3l-0.8-0.1l-0.2-0.3l-0.1,0l-0.6,0.3 l-0.2,0l-1.1-0.2l-0.2,0l0,0l0,0.1l-0.1,0.1l-0.1,0l-0.3,0.2v0.1h0.1l0.2-0.1l0.1,0l0.7,0.3l0,0.2l-0.1,0.3l-0.1,0.2l-0.3,0.2 l-0.2,0l-0.5-0.1l-0.1,0l-0.1-0.2l-0.1,0l-0.1-0.1l-0.2-0.4l0-0.1l0.2-0.4l0.4-0.2l0.4-0.3l0-0.6l0-0.1l0,0l-1,0l-0.1,0l-0.1-0.1 l-0.1-0.1l-0.1,0l-0.3,0.1l-0.5,0l-0.2,0l-0.2,0.1l-0.4,0.3l-0.2,0l-0.2-0.1l-0.2,0.2l-0.2,0.2l-0.3,0.1l-0.3,0.1l-0.1,0.1l-0.1,0 l-0.1-0.1l-0.2-0.1l-0.2,0.1l-0.3,0.3l-0.4,0.2l-1.5,0l-0.2,0.1l-0.2,0.4l-0.1,0.1l-1.3,0.5l-0.1,0.1l-0.3,0.3l-0.1,0.1l-0.1,0.1 l-0.4,0.7l-0.4,0.4l-0.3,0.2l-0.4,0.2l-0.5,0.4l-0.3,0.1h-1l-0.3,0.1c-0.3,0.1-0.7,0.3-1,0.4l0,0.4l0,0.2l0,0.1l0.4,0.6l0,0.2 l-0.2,0.1l-0.8,0.3l-0.4,0.1l-0.4,0l-0.4,0.1l-0.4,0.2l-0.1,0.2l0.4,0.2l0.2,0.3l-0.1,0.5l-0.3,0.5l-0.3,0.3l-1.4,0.8l-0.7,0.3 l-0.3,0.2l-0.3,0.3l0,0.5l0.5,0.2l1,0.1l0.2,0.1l0.2,0.1l0.2,0.1l0.1,0.3l0,0.3l0,0.6l0,0.3l-0.5,1.5l-0.1,0.6l0.1,0.3l0.1,0.3 l0,0.3l-0.1,0.3l-0.1,0.2l-0.2,1l0,0.8l-0.3,1l-0.1,1.1l0,0.6l0.1,0.5l0.6,0.9l0.2,0.5l0.2,1.6l0,0.4l-0.4,1l-0.1,0.5l0,0.5l0.1,0.6 l0.3,0.5l0.4,0.2l0.5,0.2l0.4,0.3l-0.1,0.3l-0.7,1.1l-0.5,0.6l-0.2,0.5l-0.2,1l-0.3,0.7l-0.1,0.5l0,0.5l0.2,1.4l0,0.2l-0.1,0.1 l-0.4,0.4l-0.1,0.2l0,0.2l0.3,0.5l-0.1,0.2l-0.4,0.3l-0.1,0.1l-0.1,0.2l0,0.1l-0.1,0.1l-0.3,0.2l-0.6,0.5l-1.1,0.5l-0.5,0.3l-1,0.4 l-0.4,0.3l-0.2,0.5l-0.4,1.6l-0.1,0.2l-0.1,0.2l-0.2,0.1l-0.7,0.1l-0.4,0.2l-0.3,0.3l-0.3,0.4l-0.7,0.7l-0.2,0.4l0,1l-0.2,1.4 l0.1,0.5l0.2,0.8l0.1,0.2l0.3,0.6l0.1,0.7l0.1,0.3c0.5,0.9,1.1,1.9,1.6,2.8l0.2,0.5l0,1.9l0.2,0.6l0.3,0.3l0.4,0.1l0.5,0.1l0.4,0.1 l1.3,0.9l0.2,0.1l0.2,0.1l0.2,0l0.2-0.1l0.3,0.2c0.7,1.2,1.5,2.3,2.2,3.5l0.2,0.4c0.1,1.1,0.2,2.2,0.3,3.3l0.1,0.4l0.3,0.4l1.4,0.9 c2,1.5,4.1,2.9,6.1,4.4l0.2,0.2l0.1,0.2c0.5,2.4,1.1,4.8,1.6,7.2c0.5,2.4,1.1,4.9,1.6,7.3c0.5,2.5,1.1,5,1.7,7.5 c0.2,0.8,0.4,1.6,0.5,2.4l2.5-1.3l0.3-0.1l0.8-0.1l0.3-0.2l1.4-1.8l1.2-1.9l1-1.2l0.7-1.5l0.2-0.5l0-0.4l-0.3-0.9l-0.1-0.5l0.1-0.5 l0-0.3l-0.4-0.8l-0.3-1.4l-0.8-2.3l0-0.2l0.1-0.9l0.2-0.3l0.7-0.8l0.8-1.4l0.6-0.5l1.3,0l0.6-0.3l0.2-0.1l0.2-0.2l0.1-0.2l0.2-0.5 l0.5-0.4l0.1-0.5l0.1-1.1l0.3-0.3l0.2,0l0.2,0.1l0.2,0.1l0.2-0.1l0.4-0.3l0.4-0.2l0.4-0.4l0.5-1.1l0.3-0.3l6.5-3.1l0.8-0.5l0.4-0.4 l0.2-0.4L-387.8,404.8z M-394.7,388.7L-394.7,388.7l0.2-0.4l0.1-0.1l0.1-0.1l0.2-0.1l0.8-0.7l-0.1-0.2l-0.2-0.1l-0.2-0.1l-0.2-0.1 l-0.4-0.3l-0.3-0.4l-0.4,0.2l-0.5,0l-0.9-0.2l-0.4,0.2l-0.1,0.4l0,1.1l-0.1,0.5l0,0.3l0.1,0.2l0.2,0l0.2-0.1l0.3-0.2l0.2,0l0.2,0.1 l0.2,0.2l0.1,0.3l0,0.2l0,0.2l0,0.2l0.1,0.1l0-0.2l0.1-0.2l0.5-0.6l0.2-0.2l0.2-0.1l0,0.1L-394.7,388.7z M-393.1,375.5l0.1-0.2 l-1.3,0l-0.2,0.1l-0.1,0.2l0.1,0.1l0.5,0.2l0.1,0.1l0.1,0L-393.1,375.5L-393.1,375.5z"
+                    />
+                  </g>
+
+                  <!-- Halo et tracé dynamique de l'itinéraire -->
+                  <path id="map-route-glow" class="map-route-glow" d="" fill="none"/>
+                  <path id="map-route-path" class="map-route-line" d="" fill="none"/>
+
+                  <!-- Marqueurs de villes injectés dynamiquement -->
+                  <g id="map-city-markers"></g>
+                </svg>
+              </div>
+
+              <div class="map-panel-footer">
+                <span id="map-route-co2" class="map-co2-pill">🌱 ~0 kg CO₂ évité</span>
+                <a id="map-reserve-link" href="rechercher.html" class="map-cta-link">
+                  Réserver ce trajet →
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="story-footer-mount"></div>
+</body>
+</html>

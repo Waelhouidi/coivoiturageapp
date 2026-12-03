@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver un trajet — GreenMobility</title>
+  <link rel="icon" type="image/png" href="assets/logodapp%20(1).png">
+  <link rel="apple-touch-icon" href="assets/logodapp%20(1).png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/footer-story.js"></script>
+  <script defer src="js/book.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Accueil GreenMobility">
+        <img src="assets/logodapp%20(1).png" alt="Logo GreenMobility" width="44" height="44">
+        <span>
+          GreenMobility
+          <span class="brand-tagline">Polytechnique Sousse • Mobilité durable</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="rechercher.html" class="nav-link">Rechercher un trajet</a></li>
+          <li><a href="proposer.html" class="nav-link">Proposer un trajet</a></li>
+          <li><a href="reserver.html" class="nav-link active" aria-current="page">Réserver</a></li>
+          <li><a href="mes-trajets.html" class="nav-link">Mes trajets et statistiques</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Passer en mode sombre" title="Mode sombre">
+          🌙
+        </button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Réserver un trajet</h1>
+      <p>Simulez une réservation en sélectionnant le nombre de places souhaité. Aucun paiement en ligne n'est requis.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div id="booking-confirmation" class="alert alert-success" hidden role="status" aria-live="polite"></div>
+      <div id="booking-error-banner" class="alert alert-error" hidden role="alert"></div>
+
+      <div class="two-col-layout">
+        <!-- Colonne gauche : sélection trajet + détails + formulaire passager -->
+        <div>
+          <section class="form-section" aria-labelledby="select-ride-title">
+            <h2 id="select-ride-title" class="form-section-title">1. Trajet sélectionné</h2>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="ride-selector">Choisir ou changer de trajet</label>
+              <select id="ride-selector"></select>
+            </div>
+            <div id="selected-ride-details"></div>
+          </section>
+
+          <form id="booking-form" class="form-section" novalidate aria-labelledby="passenger-info-title">
+            <h2 id="passenger-info-title" class="form-section-title">2. Informations du passager</h2>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="seats-count">Nombre de places à réserver <span class="required-star">*</span></label>
+                <select id="seats-count" required></select>
+                <span class="error-message" id="err-seats-count"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="last-name">Nom <span class="required-star">*</span></label>
+                <input type="text" id="last-name" placeholder="Ex : Houidi" required>
+                <span class="error-message" id="err-last-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="first-name">Prénom <span class="required-star">*</span></label>
+                <input type="text" id="first-name" placeholder="Ex : Wael" required>
+                <span class="error-message" id="err-first-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="passenger-email">Email <span class="required-star">*</span></label>
+                <input type="email" id="passenger-email" placeholder="prenom.nom@polytecsousse.tn" required>
+                <span class="error-message" id="err-passenger-email"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="passenger-phone">Téléphone (8 chiffres) <span class="required-star">*</span></label>
+                <input type="tel" id="passenger-phone" placeholder="Ex : 55123456" required>
+                <span class="error-message" id="err-passenger-phone"></span>
+              </div>
+            </div>
+
+            <div style="margin-top:1.25rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button type="submit" id="confirm-booking-btn" class="btn btn-primary">
+                Confirmer la réservation simulée
+              </button>
+              <a href="rechercher.html" class="btn btn-secondary">Retour au catalogue</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Colonne droite : récapitulatif bien visible -->
+        <aside class="sticky-summary">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+              <h2 style="margin:0; font-size:1.2rem; color:var(--brand-deep);">Récapitulatif</h2>
+              <span class="badge badge-info">Simulation sans paiement</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Trajet</span>
+              <strong id="sum-route">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Date &amp; heure</span>
+              <strong id="sum-datetime">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Point de rencontre</span>
+              <strong id="sum-meeting">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Quantité</span>
+              <strong id="sum-qty">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Prix unitaire</span>
+              <strong id="sum-unit-price">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>CO₂ évité estimé</span>
+              <strong id="sum-co2" style="color:var(--brand-primary);">—</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Coût total estimé</span>
+              <span id="sum-total-tnd">0 TND</span>
+            </div>
+
+            <div class="alert alert-info" style="margin-top:1rem; margin-bottom:0; font-size:0.85rem;">
+              <strong>Information importante :</strong> aucune transaction bancaire n’est effectuée sur ce site. La participation est simulée à titre pédagogique.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="story-footer-mount"></div>
+</body>
+</html>
