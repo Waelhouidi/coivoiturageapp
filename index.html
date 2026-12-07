@@ -7,7 +7,7 @@
   <meta name="description" content="Plateforme de covoiturage étudiant durable pour rechercher des trajets, proposer des places et estimer les économies de CO2 à Polytechnique Sousse.">
   <link rel="icon" type="image/png" href="assets/logodapp%20(1).png">
   <link rel="apple-touch-icon" href="assets/logodapp%20(1).png">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261207d">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="js/data.js"></script>
@@ -122,7 +122,75 @@
 
     <!-- Chiffres clés simulés -->
     <section id="kpi-section" class="section" aria-labelledby="kpi-heading">
-      <div class="container">
+      <svg
+        class="kpi-brush-bg"
+        viewBox="0 0 1440 440"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="kpi-brush-grad-1" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stop-color="#19a855" stop-opacity="0.30"/>
+            <stop offset="50%" stop-color="#24D26D" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#15803d" stop-opacity="0.28"/>
+          </linearGradient>
+          <linearGradient id="kpi-brush-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#24D26D" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#0f5c30" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Large coup de pinceau principal balayant la section -->
+        <path
+          d="M-30 135 C210 72 470 155 760 105 C1040 56 1255 128 1475 82 C1495 140 1488 265 1455 322 C1215 362 965 288 685 342 C405 396 180 318 -35 352 C-52 292 -48 195 -30 135 Z"
+          fill="url(#kpi-brush-grad-1)"
+        />
+        <!-- Deuxième passe de brosse plus dense -->
+        <path
+          d="M55 182 C295 138 525 208 795 162 C1050 118 1245 178 1410 148 C1428 184 1420 244 1392 276 C1175 314 940 250 695 298 C448 346 230 278 48 302 C28 266 32 214 55 182 Z"
+          fill="url(#kpi-brush-grad-2)"
+        />
+        <!-- Effets de poils secs sur les bords haut & bas -->
+        <path
+          d="M40 105 C290 68 585 112 895 78 C1130 52 1295 88 1420 62"
+          stroke="#19a855"
+          stroke-opacity="0.34"
+          stroke-width="10"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M120 76 C355 54 605 84 850 60"
+          stroke="#24D26D"
+          stroke-opacity="0.38"
+          stroke-width="5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M25 368 C315 332 630 388 945 346 C1185 314 1320 348 1435 322"
+          stroke="#15803d"
+          stroke-opacity="0.32"
+          stroke-width="11"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <path
+          d="M510 388 C740 374 960 398 1190 368"
+          stroke="#24D26D"
+          stroke-opacity="0.36"
+          stroke-width="5"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <!-- Éclaboussures de peinture -->
+        <circle cx="96" cy="84" r="8" fill="#24D26D" fill-opacity="0.42"/>
+        <circle cx="122" cy="70" r="4" fill="#15803d" fill-opacity="0.36"/>
+        <circle cx="1348" cy="348" r="9" fill="#24D26D" fill-opacity="0.4"/>
+        <circle cx="1376" cy="332" r="4.5" fill="#15803d" fill-opacity="0.34"/>
+      </svg>
+
+      <div class="container" style="position:relative; z-index:1;">
         <div class="section-head">
           <div>
             <h2 id="kpi-heading">Impact simulé sur le campus</h2>

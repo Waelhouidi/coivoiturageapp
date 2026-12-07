@@ -570,13 +570,130 @@ html[data-theme="dark"] .site-header {
    ========================================================================== */
 
 .section {
-  padding: 3rem 0;
+  position: relative;
+  padding: 3.4rem 0;
 }
 
 .section-muted {
   background-color: var(--bg-muted);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
+}
+
+/* Warm, soulful editorial backgrounds for the homepage middle sections */
+#kpi-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #fffcf6;
+  background-image: radial-gradient(rgba(130, 102, 68, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.kpi-brush-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#kpi-section .kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 18px;
+  box-shadow:
+    0 22px 44px rgba(15, 23, 42, 0.16),
+    0 8px 18px rgba(15, 23, 42, 0.09),
+    0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+#kpi-section .kpi-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(36, 210, 109, 0.45);
+  box-shadow:
+    0 28px 56px rgba(15, 23, 42, 0.22),
+    0 12px 24px rgba(21, 128, 61, 0.14);
+}
+
+#kpi-section .kpi-icon {
+  background: #f5f7f6;
+  border-color: #e5e7eb;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+#kpi-section .kpi-value {
+  color: var(--brand-primary-dark);
+}
+
+#kpi-section .kpi-label {
+  color: var(--text-primary);
+}
+
+#kpi-section .kpi-sub {
+  color: var(--text-muted);
+}
+
+#featured-section {
+  background-color: #f9f5ec;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(251, 146, 60, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 14% 84%, rgba(36, 210, 109, 0.08) 0%, transparent 44%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160' viewBox='0 0 320 160' fill='none'%3E%3Cpath d='M0 95 Q80 45 160 95 T320 95' stroke='%239c8867' stroke-opacity='0.11' stroke-width='1.5'/%3E%3Cpath d='M0 135 Q80 85 160 135 T320 135' stroke='%239c8867' stroke-opacity='0.07' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 320px 160px;
+}
+
+#recent-section {
+  background-color: #f8f5ef;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.12) 0%, transparent 58%),
+    radial-gradient(circle at 15% 85%, rgba(36, 210, 109, 0.08) 0%, transparent 45%),
+    radial-gradient(rgba(130, 102, 68, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+#recent-section .ride-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+html[data-theme="dark"] #kpi-section {
+  background-color: #100f15;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-theme="dark"] .kpi-brush-bg {
+  opacity: 0.55;
+}
+
+html[data-theme="dark"] #kpi-section .kpi-card {
+  background: #17151d;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.58),
+    0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="dark"] #recent-section .ride-card {
+  background: rgba(23, 21, 29, 0.9);
+}
+
+html[data-theme="dark"] #featured-section {
+  background-color: #14121b;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(251, 146, 60, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 14% 84%, rgba(36, 210, 109, 0.07) 0%, transparent 44%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160' viewBox='0 0 320 160' fill='none'%3E%3Cpath d='M0 95 Q80 45 160 95 T320 95' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1.5'/%3E%3Cpath d='M0 135 Q80 85 160 135 T320 135' stroke='%23ffffff' stroke-opacity='0.03' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] #recent-section {
+  background-color: #131119;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.06) 0%, transparent 58%),
+    radial-gradient(circle at 15% 85%, rgba(36, 210, 109, 0.07) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .section-head {
@@ -665,6 +782,7 @@ html[data-theme="dark"] .site-header {
 .benefits-section {
   position: relative;
   overflow: hidden;
+  background-color: #fffdf9;
 }
 
 .benefits-parallax-bg {
@@ -672,10 +790,27 @@ html[data-theme="dark"] .site-header {
   inset: -18% -8%;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 30%, rgba(17, 24, 39, 0.025) 0%, transparent 45%),
-    radial-gradient(circle at 82% 70%, rgba(36, 210, 109, 0.035) 0%, transparent 48%);
+  background-image:
+    radial-gradient(circle at 16% 26%, rgba(251, 146, 60, 0.13) 0%, transparent 44%),
+    radial-gradient(circle at 84% 72%, rgba(36, 210, 109, 0.10) 0%, transparent 46%),
+    radial-gradient(circle at 50% 48%, rgba(96, 165, 250, 0.08) 0%, transparent 54%),
+    linear-gradient(rgba(130, 102, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 102, 68, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   will-change: transform;
+}
+
+html[data-theme="dark"] .benefits-section {
+  background-color: #0f0e13;
+}
+
+html[data-theme="dark"] .benefits-parallax-bg {
+  background-image:
+    radial-gradient(circle at 16% 26%, rgba(251, 146, 60, 0.06) 0%, transparent 44%),
+    radial-gradient(circle at 84% 72%, rgba(36, 210, 109, 0.07) 0%, transparent 46%),
+    radial-gradient(circle at 50% 48%, rgba(96, 165, 250, 0.05) 0%, transparent 54%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 }
 
 /* Key Stats */
