@@ -302,7 +302,6 @@
 
               <div class="story-footer-bottom">
                 <span>© 2026–2027 GreenMobility</span>
-                <span>Encadré par Dr Jihen Khalfallah • HTML5 / CSS3 / Vanilla JS</span>
               </div>
             </div>
           </footer>
