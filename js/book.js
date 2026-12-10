@@ -1,7 +1,4 @@
-/**
- * GreenMobility — Page Réserver un trajet
- * Contrôle capacité, prévention doublon, calcul total TND et sauvegarde LocalStorage
- */
+
 (function () {
   "use strict";
 

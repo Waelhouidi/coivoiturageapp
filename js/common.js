@@ -1,6 +1,4 @@
-/**
- * GreenMobility — Utilitaires partagés, navigation & calculs écologiques
- */
+
 (function (global) {
   "use strict";
 

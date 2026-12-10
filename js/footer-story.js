@@ -257,7 +257,7 @@
                     <img src="assets/logodapp%20(1).png" alt="Logo GreenMobility" width="44" height="44">
                     <span>
                       GreenMobility
-                      <span class="brand-tagline">Polytechnique Sousse • Mobilité durable</span>
+                      <span class="brand-tagline">Votre trajet est notre choix</span>
                     </span>
                   </a>
                   <p class="story-footer-desc">
@@ -301,7 +301,7 @@
               </div>
 
               <div class="story-footer-bottom">
-                <span>© 2026–2027 GreenMobility — Sujet 02 • Polytechnique Sousse</span>
+                <span>© 2026–2027 GreenMobility</span>
                 <span>Encadré par Dr Jihen Khalfallah • HTML5 / CSS3 / Vanilla JS</span>
               </div>
             </div>
